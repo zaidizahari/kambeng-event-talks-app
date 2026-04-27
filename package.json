@@ -1,0 +1,16 @@
+{
+    "name": "event-website",
+    "version": "1.0.0",
+    "description": "A simple website for a 1-day technical talk event.",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "build": "node build.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "express": "^4.19.2"
+    }
+}

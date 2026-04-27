@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-Day Tech Talk Event</title>
+    <style>
+        /* Embedded CSS */
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+    color: #0056b3;
+    text-align: center;
+}
+
+#search-container {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#category-filter {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 80%;
+    max-width: 400px;
+}
+
+.talk-card {
+    background-color: #e9f7ff;
+    border: 1px solid #cceeff;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.talk-card.lunch {
+    background-color: #fffacd;
+    border-color: #ffe08c;
+    text-align: center;
+    font-style: italic;
+    color: #8a6d3b;
+}
+
+.talk-card h3 {
+    margin-top: 0;
+    color: #004085;
+}
+
+.talk-card p {
+    margin: 5px 0;
+}
+
+.talk-card .time {
+    font-weight: bold;
+    color: #0056b3;
+}
+
+.talk-card .speakers {
+    color: #555;
+    font-style: italic;
+}
+
+.talk-card .category {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.talk-card .description {
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>1-Day Tech Talk Event</h1>
+        <h2>Schedule</h2>
+
+        <div id="search-container">
+            <label for="category-filter">Filter by Category:</label>
+            <select id="category-filter">
+                <option value="">All Categories</option>
+                <!-- Options will be dynamically populated by JavaScript -->
+            </select>
+        </div>
+
+        <div id="schedule-container">
+            <!-- Talks will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Embedded JavaScript and data
+        window.scheduledTalks = [
+  {
+    "id": "talk1",
+    "title": "The Future of AI in Software Development",
+    "speakers": [
+      "Dr. Alice Johnson"
+    ],
+    "category": [
+      "AI",
+      "Software Engineering"
+    ],
+    "duration": 60,
+    "description": "Explore the revolutionary impact of artificial intelligence on software development cycles, from automated code generation to intelligent debugging. Discover emerging trends and practical applications for developers.",
+    "startTime": "10:00 AM",
+    "endTime": "11:00 AM"
+  },
+  {
+    "id": "talk2",
+    "title": "Building Scalable Microservices with Node.js",
+    "speakers": [
+      "Bob Williams"
+    ],
+    "category": [
+      "Backend",
+      "Microservices",
+      "Node.js"
+    ],
+    "duration": 60,
+    "description": "A deep dive into designing and implementing robust, scalable microservices using Node.js. Learn about best practices, common pitfalls, and effective deployment strategies.",
+    "startTime": "11:10 AM",
+    "endTime": "12:10 PM"
+  },
+  {
+    "id": "talk3",
+    "title": "Frontend Performance Optimization for Modern Web Apps",
+    "speakers": [
+      "Charlie Brown",
+      "Dana Evans"
+    ],
+    "category": [
+      "Frontend",
+      "Performance",
+      "Web Development"
+    ],
+    "duration": 60,
+    "description": "Uncover advanced techniques for boosting the performance of your web applications. This talk covers critical rendering path optimization, efficient asset loading, and core web vitals.",
+    "startTime": "12:20 PM",
+    "endTime": "01:20 PM"
+  },
+  {
+    "id": "lunch",
+    "title": "Lunch Break",
+    "speakers": [],
+    "category": [],
+    "duration": 60,
+    "description": "Enjoy a delicious lunch and network with fellow attendees.",
+    "startTime": "01:30 PM",
+    "endTime": "02:30 PM"
+  },
+  {
+    "id": "talk4",
+    "title": "Demystifying Cloud-Native Security",
+    "speakers": [
+      "Eve Davis"
+    ],
+    "category": [
+      "Security",
+      "Cloud",
+      "DevOps"
+    ],
+    "duration": 60,
+    "description": "Understand the unique security challenges and solutions in cloud-native environments. We will cover container security, Kubernetes hardening, and best practices for secure deployments.",
+    "startTime": "02:30 PM",
+    "endTime": "03:30 PM"
+  },
+  {
+    "id": "talk5",
+    "title": "Data Visualization Best Practices with D3.js",
+    "speakers": [
+      "Frank White"
+    ],
+    "category": [
+      "Data Science",
+      "Frontend",
+      "Visualization"
+    ],
+    "duration": 60,
+    "description": "Learn how to create compelling and informative data visualizations using D3.js. This session will cover fundamental concepts, interactive design, and common chart types.",
+    "startTime": "03:40 PM",
+    "endTime": "04:40 PM"
+  },
+  {
+    "id": "talk6",
+    "title": "Getting Started with WebAssembly (Wasm)",
+    "speakers": [
+      "Grace Taylor"
+    ],
+    "category": [
+      "Web Development",
+      "Performance",
+      "New Technologies"
+    ],
+    "duration": 60,
+    "description": "An introduction to WebAssembly and its potential to revolutionize web development. Discover how Wasm can bring near-native performance to web applications and enable new use cases.",
+    "startTime": "04:50 PM",
+    "endTime": "05:50 PM"
+  }
+];
+        document.addEventListener('DOMContentLoaded', () => {
+    const scheduleContainer = document.getElementById('schedule-container');
+    const categoryFilter = document.getElementById('category-filter');
+
+    // This `scheduledTalks` array will be populated by the build script
+    // with the actual talk data embedded directly into the HTML.
+    const talks = window.scheduledTalks || [];
+
+    // Extract unique categories for the filter dropdown
+    const allCategories = new Set();
+    talks.forEach(talk => {
+        if (talk.id !== 'lunch') { // Exclude lunch from categories
+            talk.category.forEach(cat => allCategories.add(cat));
+        }
+    });
+    const sortedCategories = Array.from(allCategories).sort();
+
+    // Populate category filter dropdown
+    sortedCategories.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat;
+        option.textContent = cat;
+        categoryFilter.appendChild(option);
+    });
+
+    function renderSchedule(filterCategory = '') {
+        scheduleContainer.innerHTML = ''; // Clear previous schedule
+
+        const filteredTalks = talks.filter(talk => {
+            if (!filterCategory) return true; // No filter, show all
+            if (talk.id === 'lunch') return true; // Always show lunch
+            return talk.category.includes(filterCategory);
+        });
+
+        filteredTalks.forEach(talk => {
+            const talkCard = document.createElement('div');
+            talkCard.classList.add('talk-card');
+            if (talk.id === 'lunch') {
+                talkCard.classList.add('lunch');
+            }
+
+            let speakersHtml = '';
+            if (talk.speakers && talk.speakers.length > 0) {
+                speakersHtml = `<p class="speakers"><strong>Speakers:</strong> ${talk.speakers.join(', ')}</p>`;
+            }
+
+            let categoryHtml = '';
+            if (talk.category && talk.category.length > 0) {
+                categoryHtml = `<p class="category"><strong>Category:</strong> ${talk.category.join(', ')}</p>`;
+            }
+
+            talkCard.innerHTML = `
+                <h3>${talk.title}</h3>
+                <p class="time">${talk.startTime} - ${talk.endTime}</p>
+                ${speakersHtml}
+                ${categoryHtml}
+                <p class="description">${talk.description}</p>
+            `;
+            scheduleContainer.appendChild(talkCard);
+        });
+
+        if (filteredTalks.length === 0) {
+            scheduleContainer.innerHTML = '<p>No talks found for this category.</p>';
+        }
+    }
+
+    // Initial render
+    renderSchedule();
+
+    // Event listener for filter changes
+    categoryFilter.addEventListener('change', (event) => {
+        renderSchedule(event.target.value);
+    });
+});
+
+    </script>
+</body>
+</html>
